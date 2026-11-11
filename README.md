@@ -1,13 +1,24 @@
-# Snowman (Three.js)
+# Three.js course scenes
 
-A small Vite + Three.js scene: a snowman made from basic shapes.
+## Snowman
 
-## What is in the scene
+Open `index.html` (`npm run dev`, then the site root).
 
-- Three geometry types: spheres (body), a cone (carrot nose), cylinders (hat)
-- Materials that react to light: Phong, Lambert, and Standard
-- Ambient, directional, and point lights
-- An axis helper and OrbitControls for the camera
+- Spheres, a cone and cylinders
+- Phong, Lambert and Standard materials
+- Ambient, directional and point lights
+- Axis helper and OrbitControls
+
+## Low poly world
+
+Open `world.html` (for example `http://localhost:5173/world.html`).
+
+- Grid deformed into hills and a river, then a Decimate modifier
+- Painted ground texture (green, sand, rock) and a blue water plane
+- Low poly trees (cylinder + cone) and a few rock meshes, in metres
+- GLTFLoader for the model
+- An HDR environment map (`public/models/sky.hdr`, Poly Haven, CC0) used as background and lighting
+- Axis helper and OrbitControls
 
 ## Scripts
 
