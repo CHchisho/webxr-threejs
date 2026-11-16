@@ -20,6 +20,15 @@ Open `world.html` (for example `http://localhost:5173/world.html`).
 - An HDR environment map (`public/models/sky.hdr`, Poly Haven, CC0) used as background and lighting
 - Axis helper and OrbitControls
 
+## VR grab
+
+Open `vr.html` (for example `http://localhost:5173/vr.html`).
+
+- Two controllers and a pointer line. The second hand uses a small tool made from a cylinder and a box
+- Squeeze / select grabs a tree or a rock and lets it go back into the scene
+- Landscape and river are not grabbable
+- Directional light with shadows
+
 ## Scripts
 
 ```bash
