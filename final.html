@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course demo</title>
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"
+    ></script>
+    <style>
+      body {
+        margin: 0;
+        font-family: sans-serif;
+        background: #e7ebf0;
+        color: #222;
+      }
+
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+
+      h1 {
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+
+      h2 {
+        font-size: 22px;
+        margin: 28px 0 8px;
+      }
+
+      p {
+        line-height: 1.4;
+      }
+
+      model-viewer {
+        width: 100%;
+        height: 480px;
+        background: #d7dde6;
+        --min-hotspot-opacity: 1;
+      }
+
+      .hotspot {
+        border: 0;
+        border-radius: 12px;
+        padding: 4px 8px;
+        background: #111;
+        color: white;
+        font-size: 14px;
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      a.button,
+      button {
+        display: inline-block;
+        padding: 8px 14px;
+        font-size: 16px;
+        background: white;
+        color: #111;
+        border: 1px solid #bbb;
+        text-decoration: none;
+      }
+
+      a.button.main {
+        background: #1d4e89;
+        color: white;
+        border-color: #1d4e89;
+      }
+
+      .scenes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin-top: 12px;
+      }
+
+      .scenes a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .scenes img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        display: block;
+        background: #ccc;
+      }
+
+      .scenes p {
+        margin: 8px 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>WebGL course demo</h1>
+
+      <h2>AR model</h2>
+      <p>
+        Mercedes-AMG GT in model-viewer. Drag to orbit. Use the AR button on a
+        phone. Black and Red change the paint.
+      </p>
+      <model-viewer
+        id="car"
+        src="./models/amg-gt.glb"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        camera-controls
+        touch-action="pan-y"
+        shadow-intensity="1"
+        exposure="1.1"
+        alt="Mercedes-AMG GT Black Series"
+      >
+        <button
+          class="hotspot"
+          slot="hotspot-nose"
+          data-position="0 0.006 0.022"
+        >
+          Nose
+        </button>
+        <button
+          class="hotspot"
+          slot="hotspot-wheel"
+          data-position="0.01 0.003 0.012"
+        >
+          Wheel
+        </button>
+        <button
+          class="hotspot"
+          slot="hotspot-cabin"
+          data-position="0.002 0.011 -0.002"
+        >
+          Cabin
+        </button>
+      </model-viewer>
+      <div class="row">
+        <button id="black" type="button">Black</button>
+        <button id="red" type="button">Red</button>
+        <a class="button" href="./ar.html">Open the AR page</a>
+      </div>
+
+      <h2>VR world</h2>
+      <p>
+        Low poly landscape in Three.js. Grab a tree or a rock with the
+        controllers. The VR button on that page starts the headset view.
+      </p>
+      <p>
+        <a class="button main" href="./vr.html">Open the VR world</a>
+      </p>
+
+      <h2>Other scenes</h2>
+      <div class="scenes">
+        <a href="./snowman.html">
+          <img src="./images/snowman.png" alt="Snowman scene" />
+          <p>Snowman</p>
+        </a>
+        <a href="./world.html">
+          <img src="./images/world.png" alt="Low poly world" />
+          <p>Low poly world</p>
+        </a>
+        <a href="./physics.html">
+          <img src="./images/physics.png" alt="Physics scene" />
+          <p>Physics and teleport</p>
+        </a>
+      </div>
+    </main>
+
+    <script>
+      const car = document.querySelector('#car');
+
+      document.querySelector('#black').addEventListener('click', function () {
+        car.variantName = 'Black';
+      });
+
+      document.querySelector('#red').addEventListener('click', function () {
+        car.variantName = 'Red';
+      });
+    </script>
+  </body>
+</html>

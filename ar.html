@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMG GT model viewer</title>
+    <script
+      type="module"
+      src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"
+    ></script>
+    <style>
+      body {
+        margin: 0;
+        font-family: sans-serif;
+        background: #d7dde6;
+      }
+
+      model-viewer {
+        width: 100vw;
+        height: 100vh;
+        --min-hotspot-opacity: 1;
+      }
+
+      .hotspot {
+        border: 0;
+        border-radius: 12px;
+        padding: 4px 8px;
+        background: #111;
+        color: white;
+        font-size: 14px;
+        opacity: 1;
+      }
+
+      .bar {
+        position: absolute;
+        left: 16px;
+        bottom: 16px;
+        display: flex;
+        gap: 8px;
+      }
+
+      .bar button {
+        padding: 8px 14px;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <model-viewer
+      id="car"
+      src="./models/amg-gt.glb"
+      ar
+      ar-modes="webxr scene-viewer quick-look"
+      camera-controls
+      scale="10.87 10.87 10.87"
+      touch-action="pan-y"
+      shadow-intensity="1"
+      exposure="1.1"
+      alt="Mercedes-AMG GT Black Series"
+    >
+      <button
+        class="hotspot"
+        slot="hotspot-nose"
+        data-position="0 0.065 0.239"
+      >
+        Nose
+      </button>
+      <button
+        class="hotspot"
+        slot="hotspot-wheel"
+        data-position="0.109 0.033 0.130"
+      >
+        Wheel
+      </button>
+      <button
+        class="hotspot"
+        slot="hotspot-cabin"
+        data-position="0.022 0.120 -0.022"
+      >
+        Cabin
+      </button>
+
+    </model-viewer>
+
+    <div class="bar">
+      <button id="black" type="button">Black</button>
+      <button id="red" type="button">Red</button>
+    </div>
+
+    <script>
+      const car = document.querySelector('#car');
+
+      document.querySelector('#black').addEventListener('click', function () {
+        car.variantName = 'Black';
+      });
+
+      document.querySelector('#red').addEventListener('click', function () {
+        car.variantName = 'Red';
+      });
+    </script>
+  </body>
+</html>

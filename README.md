@@ -2,7 +2,7 @@
 
 ## Snowman
 
-Open `index.html` (`npm run dev`, then the site root).
+Open `snowman.html` (`npm run dev`, then `/snowman.html`). The site root is `final.html`.
 
 - Spheres, a cone and cylinders
 - Phong, Lambert and Standard materials
@@ -28,6 +28,32 @@ Open `vr.html` (for example `http://localhost:5173/vr.html`).
 - Squeeze / select grabs a tree or a rock and lets it go back into the scene
 - Landscape and river are not grabbable
 - Directional light with shadows
+
+## Model viewer (AR)
+
+Open `ar.html` (for example `http://localhost:5173/ar.html`).
+
+- `<model-viewer>` loads `public/models/amg-gt.glb` (Mercedes-AMG GT Black Series)
+- Hotspots on the nose, the front wheel and the cabin
+- Paint variants Black and Red (`KHR_materials_variants`)
+- AR button from model-viewer
+
+## Physics and teleport
+
+Open `physics.html` (for example `http://localhost:5173/physics.html`).
+
+- Rapier physics. Four crates fall and rest on the ground
+- The floor is the landscape mesh from `lowpoly-world.glb`, not a box collider
+- Click the ground to teleport the camera. In VR, release the trigger while the pointer hits the ground
+- A blue ring shows the teleport spot
+
+## Course demo
+
+Open the site root (`http://localhost:5173/`). That address serves `final.html` directly.
+
+- Model-viewer with the AMG GT, hotspots and the Black / Red paint
+- A link to the VR world (`vr.html`), where the VR button starts the headset view
+- Screenshots and links for the snowman, the low poly world and the physics scene
 
 ## Scripts
 
