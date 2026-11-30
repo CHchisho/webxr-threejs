@@ -11,6 +11,7 @@ const pages = [
   'vr.html',
   'ar.html',
   'physics.html',
+  'camp.html',
 ];
 
 function rewriteRoot(req, _res, next) {

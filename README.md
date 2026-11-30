@@ -47,6 +47,16 @@ Open `physics.html` (for example `http://localhost:5173/physics.html`).
 - Click the ground to teleport the camera. In VR, release the trigger while the pointer hits the ground
 - A blue ring shows the teleport spot
 
+## Campsite (final project)
+
+Open `camp.html` (for example `http://localhost:5173/camp.html`).
+
+- New landscape from `blender/campsite.blend`: flat camp, hills at the edge, no water
+- Tent, trees, campfire, barrels, crates, a ball, a log and a ramp
+- The AMG model is parked on the dirt pad and blocks the props with a box collider
+- Rapier: crates are stacked, the ball bounces, the ramp is slippery, the log can roll
+- In VR, grab a prop and release it to throw. Click the ground to teleport
+
 ## Course demo
 
 Open the site root (`http://localhost:5173/`). That address serves `final.html` directly.
