@@ -422,7 +422,7 @@ function pollTurn() {
   }
 
   turnReady = false;
-  yaw += stick > 0 ? -Math.PI / 6 : Math.PI / 6;
+  yaw += stick > 0 ? Math.PI / 6 : -Math.PI / 6;
   applyPlayerSpace();
 }
 
